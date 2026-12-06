@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboardCard">
+        <form name="Todo" class="form">
+            <label for="taskinput">Task</label>
+            <div class="inputGroup">
+                <input type="text" placeholder="Enter your task here" id="taskinput">
+                <button type="submit">Add Task</button>
+            </div>
+        </form>
+        <section class="task-container">
+            <div class="task-header">
+                <h2>My tasks</h2>
+                <span class="task-counter">0 Tasks</span>
+            </div>
+            <div class="task-filter">
+                <button type="button" data-filter="all">All</button>
+                <button type="button" data-filter="active">Active</button>
+                <button type="button" data-filter="done">Done</button>
+            </div>
+            <ul class="task-list">
+                <!-- js will add elements here -->
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

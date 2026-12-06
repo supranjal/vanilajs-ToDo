@@ -1,0 +1,147 @@
+:root {
+    /* Backgrounds */
+    --bg-primary: #F5F3ED;
+    --bg-card: #FFFDF8;
+
+    /* Text and borders */
+    --text-primary: #343A35;
+    --border-color: #343A35;
+
+    /* Accents */
+    --accent-primary: #91A995;
+    --accent-secondary: #E9DDD0;
+
+    /* Task states */
+    --completed-bg: #DCE7DC;
+    --delete-color: #B87568;
+
+    /* Filters */
+    --filter-inactive: #EAE8E0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    min-height: 100vh;
+    margin: 0;
+    padding: 1rem;
+    place-items: center;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: system-ui, sans-serif;
+}
+
+.dashboardCard {
+    width: min(100%, 28rem);
+    padding: 1.5rem;
+    border: 1px solid var(--accent-secondary);
+    border-radius: 0.75rem;
+    background-color: var(--bg-card);
+}
+
+.form {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.form label {
+    font-weight: 600;
+}
+
+.form input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--accent-secondary);
+    border-radius: 0.375rem;
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    font: inherit;
+}
+
+.form input:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.inputGroup {
+    position: relative;
+}
+
+.inputGroup input {
+    padding-right: 6rem;
+}
+
+.inputGroup button {
+    position: absolute;
+    top: 50%;
+    right: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 0.25rem;
+    background-color: var(--accent-primary);
+    color: var(--text-primary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.inputGroup button:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+.task-container {
+    margin-top: 2rem;
+}
+
+.task-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.task-header h2 {
+    margin: 0;
+    font-size: 1.125rem;
+}
+
+.task-counter {
+    font-size: 0.875rem;
+}
+
+.task-filter {
+    display: flex;
+    padding: 0.25rem;
+    border-radius: 0.5rem;
+    background-color: var(--filter-inactive);
+}
+
+.task-filter button {
+    flex: 1;
+    padding: 0.65rem 0.5rem;
+    border: 0;
+    border-radius: 0.375rem;
+    background-color: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.task-filter button.active {
+    background-color: var(--accent-primary);
+}
+
+.task-filter button:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+.task-list {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+}

@@ -25,7 +25,7 @@
 
 body {
     display: grid;
-    min-height: 100vh;
+    min-height: 50vh;
     margin: 0;
     padding: 1rem;
     place-items: center;
@@ -139,9 +139,59 @@ body {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
 }
-
+/* js use this css dynamically */
 .task-list {
+    display: grid;
+    gap: 0.25rem;
     margin: 1rem 0 0;
     padding: 0;
     list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+}
+
+.task-item input[type="checkbox"] {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--accent-primary);
+}
+
+.task-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.task-actions button {
+    padding: 0.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--text-primary);
+    font: inherit;
+    cursor: pointer;
+}
+
+.task-actions button.delete {
+    color: var(--delete-color);
+}
+
+.task-actions button:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
 }

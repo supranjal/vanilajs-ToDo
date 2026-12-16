@@ -40,10 +40,14 @@ form.addEventListener('submit',(event) => {
 taskList.addEventListener('change',(event) => {
     const list = event.target.closest('li')
     const id = list.getAttribute('data-task-id')
-    const task = tasks.find((task) => task.id === id)
-    task['completed'] = true
-    
-    
+    const checkBoxStatus = event.target.checked
+    const task = tasks.find((task)=> task.id === id)
+    console.log(task.completed)
+    if(task.completed != checkBoxStatus){
+        task.completed = checkBoxStatus
+        
+    }
+    console.log(task.completed)
 })
 
 

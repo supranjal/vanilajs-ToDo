@@ -22,7 +22,7 @@ form.addEventListener('submit',(event) => {
     
     tasks.push(taskObj)
     taskInput.value = ''
-
+    //  creating task row 
     const list = document.createElement('li')
     list.className = 'task-item'
     const span = document.createElement('span')
@@ -30,24 +30,37 @@ form.addEventListener('submit',(event) => {
     span.textContent = input
     const checkBox = document.createElement('input')
     checkBox.setAttribute("type","checkbox")
+    // adding delete button
+    const taskAction = document.createElement('div')
+    const delBtn = document.createElement('button')
+    taskAction.className = 'task-actions'
+    delBtn.className = 'delete'
+    delBtn.textContent = 'Delete'
     list.append(checkBox)
     list.append(span)
+    list.append(taskAction)
+    taskAction.append(delBtn)
     taskList.append(list)
     list.setAttribute("data-task-id",taskObj['id'])
+    
     
 }) //taking input and showing it in the dashboard part is done
 
 taskList.addEventListener('change',(event) => {
     const list = event.target.closest('li')
     const id = list.getAttribute('data-task-id')
-    const checkBoxStatus = event.target.checked
     const task = tasks.find((task)=> task.id === id)
-    console.log(task.completed)
-    if(task.completed != checkBoxStatus){
-        task.completed = checkBoxStatus
-        
+    
+    if(event.target.checked == false){
+        task.completed = false
+        list.classList.toggle('completed')
     }
-    console.log(task.completed)
+    else{
+        task.completed = true
+        list.classList.toggle('completed')
+    }
+    
+    
 })
 
 

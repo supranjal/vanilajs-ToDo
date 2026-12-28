@@ -3,8 +3,47 @@ const taskInput = document.querySelector("#taskinput")
 const taskCounter = document.querySelector(".task-counter")
 const taskFilter = document.querySelectorAll('[data-filter]')
 const taskList = document.querySelector('.task-list')
-const tasks = [] //array of objects
 let CurrentFilter = 'all'
+let tasks ; //array of objects
+if(localStorage.getItem('tasks') === null){
+    tasks = []
+}else{
+    tasks = JSON.parse(localStorage.getItem('tasks'))
+    tasks.forEach((task)=>{
+        renderList(task)
+    })
+    
+}
+taskCounter.textContent = tasks.length + " Tasks"
+
+function renderList(task){
+    //  creating task row 
+    const list = document.createElement('li')
+    list.className = 'task-item'
+    const span = document.createElement('span')
+    span.className = 'task-text'
+    span.textContent = task.text
+    const checkBox = document.createElement('input')
+    checkBox.setAttribute("type","checkbox")
+    // adding delete button
+    const taskAction = document.createElement('div')
+    const delBtn = document.createElement('button')
+    taskAction.className = 'task-actions'
+    delBtn.className = 'delete'
+    delBtn.textContent = 'Delete'
+    list.append(checkBox)
+    list.append(span)
+    list.append(taskAction)
+    taskAction.append(delBtn)
+    taskList.append(list)
+    list.setAttribute("data-task-id",task['id'])
+    checkBox.checked = task.completed
+    if(CurrentFilter == 'done') list.hidden = true;
+    if (task.completed) {
+        list.classList.add('completed')
+    }
+
+}
 
 form.addEventListener('submit',(event) => {
     event.preventDefault()
@@ -22,27 +61,11 @@ form.addEventListener('submit',(event) => {
     }
     
     tasks.push(taskObj)
+    taskCounter.textContent = tasks.length + ' Tasks'
+    localStorage.tasks = JSON.stringify(tasks)
     taskInput.value = ''
-    //  creating task row 
-    const list = document.createElement('li')
-    list.className = 'task-item'
-    const span = document.createElement('span')
-    span.className = 'task-text'
-    span.textContent = input
-    const checkBox = document.createElement('input')
-    checkBox.setAttribute("type","checkbox")
-    // adding delete button
-    const taskAction = document.createElement('div')
-    const delBtn = document.createElement('button')
-    taskAction.className = 'task-actions'
-    delBtn.className = 'delete'
-    delBtn.textContent = 'Delete'
-    list.append(checkBox)
-    list.append(span)
-    list.append(taskAction)
-    taskAction.append(delBtn)
-    taskList.append(list)
-    list.setAttribute("data-task-id",taskObj['id'])
+    renderList(taskObj)
+    
     
     
 }) //taking input and showing it in the dashboard part is done
@@ -61,6 +84,7 @@ taskList.addEventListener('change',(event) => { //for the task complete status
         list.classList.toggle('completed')
         
     }
+      localStorage.tasks = JSON.stringify(tasks)
     const filter = CurrentFilter;
     switch(filter){
         case 'active' :
@@ -87,6 +111,8 @@ taskList.addEventListener('click',(event) => {
         const id = list.getAttribute('data-task-id')
         const ind = tasks.findIndex((task) => task.id == id)
         tasks.splice(ind,1)
+        localStorage.tasks = JSON.stringify(tasks)
+        taskCounter.textContent = tasks.length + " Tasks"
         list.remove()
     }
 })
